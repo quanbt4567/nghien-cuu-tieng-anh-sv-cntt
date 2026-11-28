@@ -22,8 +22,6 @@ import {
   LogOut,
   ShoppingBag,
   ShieldCheck,
-  Sun,
-  Moon,
   Compass,
   type LucideIcon,
 } from "lucide-react";
@@ -50,6 +48,7 @@ import { mergeProfileIdentity } from "../../lib/profileStats";
 import type { GamificationState } from "../../lib/types";
 import { CustomCursorTrail } from "../cosmetics/CustomCursorTrail";
 import { InAppNotificationBell } from "./InAppNotificationBell";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 type NavItem = {
   href: string;
@@ -173,8 +172,7 @@ export function Navbar() {
     setTheme(resolved);
   }, []);
 
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
+  const applyTheme = (next: "light" | "dark") => {
     setTheme(next);
     applyDocumentTheme(next);
     try {
@@ -403,7 +401,7 @@ export function Navbar() {
                     <div
                       className={`absolute ${
                         group.id === "account" ? "right-0" : "left-0"
-                      } top-full mt-2.5 w-64 p-1.5 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-xl shadow-sm z-50`}
+                      } top-full mt-2.5 w-64 p-1.5 bg-[#FFFDF9]/[0.98] dark:bg-[#1E293B]/[0.98] backdrop-blur-xl border border-[#D6BCAE]/70 dark:border-white/15 text-slate-800 dark:text-slate-100 rounded-xl shadow-xl shadow-slate-900/[0.12] dark:shadow-black/50 z-50`}
                     >
                       {group.id === "account" && hydrated && (
                         <div className="px-3 py-2.5 mb-1 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
@@ -562,19 +560,7 @@ export function Navbar() {
 
                 <InAppNotificationBell lastPracticeDate={gamification.lastPracticeDate} />
 
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  aria-label={theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
-                  title={theme === "dark" ? "Chế độ sáng" : "Chế độ tối"}
-                  className="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full liquid-glass-btn"
-                >
-                  {theme === "dark" ? (
-                    <Sun className="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" />
-                  ) : (
-                    <Moon className="w-4 h-4 text-blue-700 shrink-0" aria-hidden="true" />
-                  )}
-                </button>
+                <ThemeSwitch theme={theme} onApplyTheme={applyTheme} />
 
                 {guestPlayer?.email && (
                   <button
