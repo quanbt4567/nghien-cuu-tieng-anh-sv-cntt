@@ -40,6 +40,7 @@ import {
 } from "../../lib/contentStore";
 import { SpeechController, startSpeechRecognition } from "../../lib/speech";
 import { ITRole } from "../../lib/types";
+import { BotMascotAvatar } from "../common/BotMascotAvatar";
 import { FeedbackPromptModal } from "../feedback/FeedbackPromptModal";
 
 const ROUND_DURATION_SEC = 280;
@@ -443,9 +444,26 @@ export function BugBusterGame({ role }: BugBusterGameProps) {
               <code className="font-mono font-bold text-blue-700 dark:text-blue-400">____</code>.
             </p>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-green-50 border border-green-200 dark:bg-green-950/40 dark:border-green-800 flex items-center justify-center shrink-0">
-            <Bug className="w-6 h-6 text-green-700 dark:text-green-400" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 shrink-0">
+            <BotMascotAvatar size="lg" shape="rounded" alt="Linh vật Bug Buster Bot" />
+            <div className="w-11 h-11 rounded-xl bg-green-50 border border-green-200 dark:bg-green-950/40 dark:border-green-800 flex items-center justify-center">
+              <Bug className="w-5 h-5 text-green-700 dark:text-green-400" aria-hidden="true" />
+            </div>
           </div>
+        </div>
+
+        <div className="rounded-xl bg-green-50/70 dark:bg-green-950/25 border border-green-200 dark:border-green-800/70 px-4 py-3 text-sm text-slate-700 dark:text-slate-200 space-y-1">
+          <div className="font-bold text-green-800 dark:text-green-300">
+            Cách chơi nhanh
+          </div>
+          <p className="leading-relaxed">
+            1. Đọc câu log/ngữ cảnh có ô trống{" "}
+            <code className="font-mono font-bold text-blue-700 dark:text-blue-400">____</code>{" "}
+            (có thể bấm <strong>Gợi ý phiên âm IPA</strong> nếu bí từ).{" "}
+            2. Nhấn <strong>Nói đáp án (Mic)</strong> hoặc gõ trực tiếp rồi nhấn{" "}
+            <strong>Enter</strong> trong vòng <strong>20 giây/câu</strong>.{" "}
+            3. Trả lời càng nhanh, điểm cộng tốc độ càng cao!
+          </p>
         </div>
 
         <div className="grid sm:grid-cols-3 border-t border-b border-slate-200 dark:border-slate-800 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
@@ -600,6 +618,14 @@ export function BugBusterGame({ role }: BugBusterGameProps) {
         >
           Kết thúc sớm
         </button>
+      </div>
+
+      <div className="flex items-center gap-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs text-slate-600 dark:text-slate-300">
+        <BotMascotAvatar size="sm" alt="Bug Buster AI Coach" />
+        <span>
+          <strong className="text-slate-900 dark:text-slate-100">Cách chơi:</strong>{" "}
+          Nhấn <strong>Nói đáp án (Mic)</strong> hoặc gõ từ khóa vào ô bên dưới rồi nhấn Enter trước khi hết 20s.
+        </span>
       </div>
 
       <div className="space-y-1.5">

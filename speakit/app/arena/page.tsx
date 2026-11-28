@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   Award,
   Bomb,
-  Bot,
   Bug,
   Coins,
   Flame,
@@ -21,6 +20,7 @@ import {
   UserCog,
   type LucideIcon,
 } from "lucide-react";
+import { BotMascotAvatar } from "../../components/common/BotMascotAvatar";
 import { initOrHydrateGuestSession } from "../../app/actions/leaderboard";
 import { BugBusterGame } from "../../components/arena/BugBusterGame";
 import { LocalLeaderboard } from "../../components/arena/LocalLeaderboard";
@@ -61,6 +61,7 @@ type ArenaModeCard = {
   playersTag: string;
   rewardBadge: string;
   description: string;
+  howToPlay: string;
   ctaLabel: string;
   icon: LucideIcon;
   badgeTone: string;
@@ -78,6 +79,8 @@ const ARENA_SHOWCASE_MODES: ArenaModeCard[] = [
     rewardBadge: "+15-25 IT-Coins",
     description:
       "Phối hợp xử lý sự cố production khẩn cấp theo nhóm với phản xạ tiếng Anh CNTT.",
+    howToPlay:
+      "Chọn vai trò, đọc log sự cố và nói hoặc nhắn phương án xử lý theo lượt cùng AI.",
     ctaLabel: "Mở Party Mode",
     icon: Siren,
     badgeTone:
@@ -93,6 +96,8 @@ const ARENA_SHOWCASE_MODES: ArenaModeCard[] = [
     rewardBadge: "+12 IT-Coins",
     description:
       "Tranh luận bảo vệ PR hoặc review code 1v1 theo lượt, phản biện trực tiếp bằng tiếng Anh.",
+    howToPlay:
+      "Nhận đoạn code có lỗi, chọn phe Bảo vệ hoặc Phản biện rồi nói lập luận kỹ thuật theo lượt.",
     ctaLabel: "Vào Duel",
     icon: Swords,
     badgeTone:
@@ -108,6 +113,8 @@ const ARENA_SHOWCASE_MODES: ArenaModeCard[] = [
     rewardBadge: "+10 IT-Coins",
     description:
       "Giải thích khái niệm CNTT thật dễ hiểu mà không chạm từ cấm để AI hoặc đồng đội đoán đúng.",
+    howToPlay:
+      "Mô tả từ khóa bằng tiếng Anh đơn giản, tránh các từ cấm trên thẻ để AI Bot đoán trúng.",
     ctaLabel: "Chơi Explain It Like I'm 5",
     icon: MessageSquare,
     badgeTone:
@@ -124,6 +131,8 @@ const ARENA_SHOWCASE_MODES: ArenaModeCard[] = [
     rewardBadge: "+8 IT-Coins",
     description:
       "Nối nhanh thuật ngữ IT theo chữ cái cuối trước khi bom máy chủ nổ, tích combo rút dây cháy.",
+    howToPlay:
+      "Nói hoặc gõ thuật ngữ IT bắt đầu bằng chữ cái cuối của từ trước trước khi hết giờ.",
     ctaLabel: "Vào Syntax Bomb",
     icon: Bomb,
     badgeTone:
@@ -139,6 +148,8 @@ const ARENA_SHOWCASE_MODES: ArenaModeCard[] = [
     rewardBadge: "+2-5 IT-Coins",
     description:
       "Đọc và nói đúng từ khóa kỹ thuật còn thiếu trong 280 giây để vá nhanh hàng loạt bug.",
+    howToPlay:
+      "Đọc câu có ô trống ____, nhấn Mic nói (hoặc gõ) đúng thuật ngữ tiếng Anh trong 20s/câu.",
     ctaLabel: "Mở Bug Buster",
     icon: Bug,
     badgeTone:
@@ -154,6 +165,8 @@ const ARENA_SHOWCASE_MODES: ArenaModeCard[] = [
     rewardBadge: "+1-2 IT-Coins",
     description:
       "Trả lời 3 câu hỏi Daily Standup trong 25 giây mỗi lượt để luyện phản xạ nói gọn gàng.",
+    howToPlay:
+      "Bật Mic nói (hoặc gõ) câu trả lời cho 3 câu hỏi Yesterday / Today / Blockers để AI chấm.",
     ctaLabel: "Mở Speed Run",
     icon: Timer,
     badgeTone:
@@ -323,7 +336,7 @@ export default function ArenaPage() {
 
           <div className="space-y-1.5">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 dark:bg-slate-800 dark:border-slate-700 text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
-              <Bot className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+              <BotMascotAvatar size="xs" alt="SpeakIT AI Bot" />
               <span>{mode.playersTag}</span>
             </span>
             <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 leading-snug">
@@ -331,6 +344,10 @@ export default function ArenaPage() {
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               {mode.description}
+            </p>
+            <p className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 rounded-lg px-2.5 py-1.5 leading-relaxed">
+              <strong className="text-blue-700 dark:text-blue-400">Cách chơi:</strong>{" "}
+              {mode.howToPlay}
             </p>
           </div>
         </div>
@@ -375,15 +392,18 @@ export default function ArenaPage() {
 
       <section className="liquid-glass-card p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2 text-balance">
-              <Gamepad2 className="w-6 h-6 text-blue-700 dark:text-blue-400 shrink-0" aria-hidden="true" />
-              <span>IT Speaking Arena</span>
-            </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-300 measure-prose">
-              Luyện phản xạ nói tiếng Anh CNTT theo thời gian thực để tích lũy
-              IT-Coin và nâng hạng Dev Speaker.
-            </p>
+          <div className="flex items-start gap-3.5">
+            <BotMascotAvatar size="lg" shape="rounded" alt="Linh vật SpeakIT Arena Bot" />
+            <div className="space-y-1.5">
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2 text-balance">
+                <Gamepad2 className="w-6 h-6 text-blue-700 dark:text-blue-400 shrink-0" aria-hidden="true" />
+                <span>IT Speaking Arena</span>
+              </h1>
+              <p className="text-sm text-slate-600 dark:text-slate-300 measure-prose">
+                Luyện phản xạ nói tiếng Anh CNTT cùng AI Bot theo thời gian thực để tích lũy
+                IT-Coin và nâng hạng Dev Speaker.
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">

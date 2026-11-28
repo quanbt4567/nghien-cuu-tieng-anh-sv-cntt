@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   AlertTriangle,
   Ban,
-  Bot,
   Check,
   CheckCircle2,
   Clock,
@@ -27,6 +26,7 @@ import {
   VolumeX,
   Zap,
 } from "lucide-react";
+import { BotMascotAvatar } from "@/components/common/BotMascotAvatar";
 import { initOrHydrateGuestSession } from "@/app/actions/leaderboard";
 import { DiscordAvatarFrame } from "@/components/cosmetics/DiscordAvatarFrame";
 import { VictoryFinisherOverlay } from "@/components/cosmetics/VictoryFinisherOverlay";
@@ -690,9 +690,8 @@ export function TabooExplainArena() {
               Explain It Like I&apos;m 5
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-300">
-              Describe IT concepts in plain English without saying the 3 red
-              forbidden words. Hit a{" "}
-              <strong className="text-blue-700 dark:text-blue-400">3-streak</strong> for{" "}
+              Mô tả khái niệm CNTT bằng tiếng Anh đơn giản trong 90 giây mà không được nói 3 từ cấm màu đỏ. Giải đúng{" "}
+              <strong className="text-blue-700 dark:text-blue-400">3 thẻ liên tiếp</strong> để kích hoạt{" "}
               <strong className="text-amber-700 dark:text-amber-400">FEVER MODE 2x</strong>!
             </p>
           </div>
@@ -756,16 +755,16 @@ export function TabooExplainArena() {
           <section className="lg:col-span-2 liquid-glass-card p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
-                1. Start Solo vs AI Guesser or Host a Room
+                1. Chơi với AI đoán chữ hoặc tạo phòng
               </h2>
               <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
-                50 IT Concept Cards
+                50 thẻ khái niệm CNTT
               </span>
             </div>
 
             <div className="space-y-2">
               <div className="text-xs font-mono font-bold uppercase text-slate-700 dark:text-slate-300">
-                Target Cards per Match
+                Số thẻ mục tiêu mỗi trận
               </div>
               <div className="flex flex-wrap gap-2.5">
                 {[3, 5, 7, 10].map((count) => {
@@ -781,7 +780,7 @@ export function TabooExplainArena() {
                           : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-500"
                       }`}
                     >
-                      {count} Cards
+                      {count} thẻ
                     </button>
                   );
                 })}
@@ -790,21 +789,20 @@ export function TabooExplainArena() {
 
             <div className="border-t border-b border-slate-200 dark:border-slate-800 py-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
               <div className="font-mono text-xs font-bold uppercase text-slate-900 dark:text-slate-100">
-                Rules &amp; Combo Multipliers
+                Cách chơi &amp; Hệ số điểm
               </div>
               <ul className="space-y-1">
                 <li>
-                  • Speak or type plain English clues in 90 seconds without
-                  using the 3 red Taboo words (stems caught too!).
+                  • Nói hoặc gõ gợi ý bằng tiếng Anh đơn giản trong 90 giây để AI hoặc đồng đội đoán đúng từ khóa,{" "}
+                  <strong>tuyệt đối không dùng 3 từ cấm màu đỏ</strong> (kể cả biến thể gốc từ).
                 </li>
                 <li>
-                  • Vietnamese words trigger an instant buzzer foul and reset
-                  your streak.
+                  • Dùng tiếng Việt sẽ bị tính lỗi (<strong>Foul</strong>) và mất chuỗi streak hiện tại.
                 </li>
                 <li>
-                  • Solve 3 cards in a row to ignite{" "}
+                  • Giải đúng <strong>3 thẻ liên tiếp</strong> để bật{" "}
                   <strong className="text-amber-700 dark:text-amber-400">FEVER MODE 2x</strong>{" "}
-                  points (+500 pts/card) and earn up to +12 IT-Coins!
+                  (+500 điểm/thẻ) và nhận tối đa +12 IT-Coins!
                 </li>
               </ul>
             </div>
@@ -816,7 +814,7 @@ export function TabooExplainArena() {
                 disabled={loadingAction !== null}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-bold text-sm transition-colors disabled:opacity-50"
               >
-                <Bot className="w-4 h-4" aria-hidden="true" />
+                <BotMascotAvatar size="xs" alt="AI Guesser Bot" />
                 <span>
                   {loadingAction === "quick_bot"
                     ? "Đang gọi AI Guesser…"
@@ -879,7 +877,7 @@ export function TabooExplainArena() {
         <section className="liquid-glass-card p-5 sm:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
             <div>
-              <div className="text-xs font-mono text-slate-600 dark:text-slate-400">TABOO ROOM CODE</div>
+              <div className="text-xs font-mono text-slate-600 dark:text-slate-400">MÃ PHÒNG TABOO</div>
               <div className="flex items-center gap-3 mt-1">
                 <span className="text-2xl font-mono font-bold tracking-[0.2em] text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 px-3 py-1 rounded-lg border border-blue-200 dark:border-blue-800">
                   {room.roomCode}
@@ -892,12 +890,12 @@ export function TabooExplainArena() {
                   {copiedCode ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
-                      <span>Copied</span>
+                      <span>Đã chép</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" />
-                      <span>Copy</span>
+                      <span>Sao chép</span>
                     </>
                   )}
                 </button>
@@ -906,10 +904,10 @@ export function TabooExplainArena() {
 
             <div className="text-left sm:text-right">
               <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-50 border border-amber-200 text-amber-800 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-300">
-                {room.targetCards} CARDS • {room.turnSeconds}s
+                {room.targetCards} THẺ • {room.turnSeconds}s
               </span>
               <div className="mt-1 font-bold text-sm text-slate-900 dark:text-slate-100">
-                Waiting for Guesser or AI Bot
+                Đang chờ người đoán hoặc AI Bot
               </div>
             </div>
           </div>
@@ -929,17 +927,21 @@ export function TabooExplainArena() {
                   fallbackRing={p.equippedRing}
                   size="sm"
                 >
-                  <div className="w-9 h-9 rounded-full bg-amber-600 text-white flex items-center justify-center text-xs font-mono font-bold">
-                    {p.isBot ? "AI" : p.displayName.slice(0, 2).toUpperCase()}
-                  </div>
+                  {p.isBot ? (
+                    <BotMascotAvatar size="md" alt="AI Guesser Bot" className="w-9 h-9" />
+                  ) : (
+                    <div className="w-9 h-9 rounded-full bg-amber-600 text-white flex items-center justify-center text-xs font-mono font-bold">
+                      {p.displayName.slice(0, 2).toUpperCase()}
+                    </div>
+                  )}
                 </DiscordAvatarFrame>
                 <div className="min-w-0">
                   <div className="text-xs font-mono text-slate-600 dark:text-slate-400">
                     {p.isBot
                       ? "AI GUESSER"
                       : p.isHost
-                        ? "HOST • EXPLAINER"
-                        : "TEAMMATE • GUESSER"}
+                        ? "CHỦ PHÒNG • NGƯỜI MÔ TẢ"
+                        : "ĐỒNG ĐỘI • NGƯỜI ĐOÁN"}
                   </div>
                   <div className="font-bold text-sm text-slate-900 dark:text-slate-100 truncate">
                     {p.displayName}
@@ -951,7 +953,7 @@ export function TabooExplainArena() {
             {room.players.length < 2 && (
               <div className="p-4 flex items-center justify-between gap-3">
                 <div className="text-sm font-mono text-slate-600 dark:text-slate-400">
-                  Waiting for 2nd player or AI Guesser Bot...
+                  Đang chờ người chơi thứ 2 hoặc bấm &ldquo;Chơi với AI Guesser Bot&rdquo;...
                 </div>
               </div>
             )}
@@ -967,7 +969,7 @@ export function TabooExplainArena() {
                 }
                 className="liquid-glass-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-bold text-sm disabled:opacity-50 transition-colors"
               >
-                <Bot className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+                <BotMascotAvatar size="xs" alt="AI Guesser Bot" />
                 <span>
                   {loadingAction === "fill_bot"
                     ? "Đang gọi AI đoán chữ..."
@@ -1138,14 +1140,13 @@ export function TabooExplainArena() {
                     ) : (
                       <div className="text-center py-8 space-y-3">
                         <div className="text-xs font-mono uppercase tracking-[0.25em] text-blue-700 dark:text-blue-400">
-                          GUESSER MODE
+                          CHẾ ĐỘ NGƯỜI ĐOÁN
                         </div>
                         <div className="text-4xl font-mono font-extrabold tracking-[0.3em] text-slate-600 dark:text-slate-400">
                           ?????
                         </div>
                         <p className="text-sm text-slate-600 dark:text-slate-300">
-                          Read your teammate&apos;s clues in the feed and type
-                          your guess below!
+                          Đọc gợi ý tiếng Anh của đồng đội ở bảng bên cạnh và nhập từ khóa bạn đoán được!
                         </p>
                       </div>
                     )}
@@ -1339,23 +1340,22 @@ export function TabooExplainArena() {
             <section className="lg:col-span-5 liquid-glass-card p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
-                  <Bot className="w-4 h-4 text-amber-700 dark:text-amber-400" />
-                  <span>Live Guesser Feed</span>
+                  <BotMascotAvatar size="xs" alt="ByteBot" />
+                  <span>Bảng đoán từ trực tiếp</span>
                 </div>
                 <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
-                  {room.feed.length} clues
+                  {room.feed.length} gợi ý
                 </span>
               </div>
 
               {orderedFeed.length === 0 ? (
                 <div className="border-t border-b border-slate-200 dark:border-slate-800 py-6 text-center space-y-2">
-                  <Bot className="w-7 h-7 text-amber-600 dark:text-amber-400 mx-auto" />
+                  <BotMascotAvatar size="lg" alt="ByteBot" className="mx-auto" />
                   <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                    ByteBot is waiting for your first clue!
+                    ByteBot đang chờ gợi ý đầu tiên của bạn!
                   </div>
                   <p className="text-sm text-slate-600 dark:text-slate-300">
-                    Describe the concept simply without saying any red Taboo
-                    words.
+                    Hãy mô tả khái niệm bằng tiếng Anh đơn giản, tránh 3 từ cấm màu đỏ.
                   </p>
                 </div>
               ) : (
