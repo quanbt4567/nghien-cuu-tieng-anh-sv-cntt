@@ -11,7 +11,6 @@ import {
 import Link from "next/link";
 import {
   AlertTriangle,
-  Bot,
   Check,
   Clock,
   Code2,
@@ -34,6 +33,7 @@ import {
   VolumeX,
   Zap,
 } from "lucide-react";
+import { BotMascotAvatar } from "@/components/common/BotMascotAvatar";
 import { initOrHydrateGuestSession } from "@/app/actions/leaderboard";
 import { DiscordAvatarFrame } from "@/components/cosmetics/DiscordAvatarFrame";
 import { VictoryFinisherOverlay } from "@/components/cosmetics/VictoryFinisherOverlay";
@@ -858,9 +858,9 @@ export function CodeReviewDuelArena() {
               Code Review Duel: PR Battleground
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-300">
-              Debate real engineering tradeoffs in English in 30s alternating turns.
-              Land sharp keywords for a <strong className="text-amber-700 dark:text-amber-400">CRITICAL HIT!</strong>{" "}
-              and avoid Vietnamese (<strong className="text-red-600 dark:text-red-400">-18 HP</strong> foul).
+              Tranh biện Pull Request bằng tiếng Anh theo lượt 30 giây. Dùng đúng từ khóa kỹ thuật để tung đòn{" "}
+              <strong className="text-amber-700 dark:text-amber-400">CRITICAL HIT! (Chí mạng)</strong>{" "}
+              và tránh nói tiếng Việt (<strong className="text-red-600 dark:text-red-400">-18 HP</strong> lỗi vi phạm).
             </p>
           </div>
 
@@ -920,9 +920,26 @@ export function CodeReviewDuelArena() {
 
       {(!room || room.status === "lobby") && (
         <div className="space-y-6">
+          <section className="liquid-glass-card p-5 space-y-2.5 border-l-4 border-l-blue-600">
+            <div className="text-xs font-mono font-bold uppercase tracking-wider text-blue-800 dark:text-blue-300">
+              Cách chơi Code Review Duel
+            </div>
+            <ul className="space-y-1 text-sm text-slate-700 dark:text-slate-300">
+              <li>
+                • <strong>Bước 1:</strong> Chọn vai <strong>PR Author</strong> (bảo vệ PR để merge) hoặc <strong>Staff Reviewer</strong> (phản biện rủi ro kỹ thuật).
+              </li>
+              <li>
+                • <strong>Bước 2:</strong> Chọn 1 chủ đề kỹ thuật bên dưới rồi bấm <strong>Đấu với AI Bot</strong> để chơi ngay, hoặc <strong>Tạo phòng Duel 6 ký tự</strong> mời bạn bè.
+              </li>
+              <li>
+                • <strong>Bước 3:</strong> Nói hoặc gõ lập luận tiếng Anh trong 30 giây/lượt. Nhắc trúng từ khóa gợi ý để gây sát thương chí mạng; tránh gõ tiếng Việt kẻo bị trừ <strong>-18 HP</strong>.
+              </li>
+            </ul>
+          </section>
+
           <section className="liquid-glass-card p-5 space-y-4">
             <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
-              1. Pick Your Debate Stance
+              1. Chọn vai tranh biện (Stance)
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-b border-slate-200 dark:border-slate-800 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
               <button
@@ -946,8 +963,7 @@ export function CodeReviewDuelArena() {
                 </div>
                 <div className="mt-2 font-bold text-sm text-slate-900 dark:text-slate-100">PR Author</div>
                 <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                  Defend shipping velocity, pragmatic engineering tradeoffs, and why
-                  your pull request should merge now.
+                  Bảo vệ tốc độ triển khai, giải thích đánh đổi kỹ thuật hợp lý và thuyết phục merge PR ngay.
                 </div>
               </button>
 
@@ -972,8 +988,7 @@ export function CodeReviewDuelArena() {
                 </div>
                 <div className="mt-2 font-bold text-sm text-slate-900 dark:text-slate-100">Staff Reviewer</div>
                 <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                  Block risky patterns, challenge hidden production failure modes,
-                  and protect long-term maintainability.
+                  Chặn các mẫu code rủi ro, chất vấn lỗi tiềm ẩn trên production và bảo vệ tính bảo trì lâu dài.
                 </div>
               </button>
             </div>
@@ -984,10 +999,10 @@ export function CodeReviewDuelArena() {
               <section className="lg:col-span-2 liquid-glass-card p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
-                    2. Choose Engineering Debate Topic
+                    2. Chọn chủ đề Code Review
                   </h2>
                   <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
-                    {DUEL_TOPICS.length} debates
+                    {DUEL_TOPICS.length} chủ đề
                   </span>
                 </div>
 
@@ -1058,7 +1073,7 @@ export function CodeReviewDuelArena() {
                     disabled={Boolean(loadingAction)}
                     className="liquid-btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-bold text-sm transition-colors disabled:opacity-50"
                   >
-                    <Bot className="w-4 h-4" aria-hidden="true" />
+                    <BotMascotAvatar size="xs" alt="AI Bot" />
                     <span>
                       {loadingAction === "quick_bot"
                         ? "Đang khởi tạo AI Bot…"
@@ -1105,7 +1120,7 @@ export function CodeReviewDuelArena() {
             <section className="liquid-glass-card p-5 sm:p-6 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
                 <div>
-                  <div className="text-xs font-mono text-slate-600 dark:text-slate-400">DUEL ROOM CODE</div>
+                  <div className="text-xs font-mono text-slate-600 dark:text-slate-400">MÃ PHÒNG DUEL</div>
                   <div className="flex items-center gap-3 mt-1">
                     <span className="text-2xl font-mono font-bold tracking-[0.2em] text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 px-3 py-1 rounded-lg border border-blue-200 dark:border-blue-800">
                       {room.roomCode}
@@ -1118,12 +1133,12 @@ export function CodeReviewDuelArena() {
                       {copiedCode ? (
                         <>
                           <Check className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
-                          <span>Copied</span>
+                          <span>Đã chép</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-3.5 h-3.5" />
-                          <span>Copy</span>
+                          <span>Sao chép</span>
                         </>
                       )}
                     </button>
@@ -1132,7 +1147,7 @@ export function CodeReviewDuelArena() {
 
                 <div className="text-left sm:text-right max-w-md">
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-50 border border-blue-200 text-blue-800 dark:bg-blue-950/40 dark:border-blue-800 dark:text-blue-300">
-                    {room.maxRounds} ROUNDS • {room.turnSeconds}S TURN
+                    {room.maxRounds} HIỆP • {room.turnSeconds}S / LƯỢT
                   </span>
                   <div className="mt-1 font-bold text-base text-slate-900 dark:text-slate-100">
                     {activeTopic.title}
@@ -1162,13 +1177,17 @@ export function CodeReviewDuelArena() {
                         fallbackRing={slot?.equippedRing}
                         size="sm"
                       >
-                        <div
-                          className={`w-9 h-9 rounded-full text-white flex items-center justify-center text-xs font-mono font-bold ${
-                            stance === "author" ? "bg-blue-700" : "bg-amber-700"
-                          }`}
-                        >
-                          {stance === "author" ? "AU" : "RV"}
-                        </div>
+                        {slot?.isBot ? (
+                          <BotMascotAvatar size="md" alt="AI Bot" className="w-9 h-9" />
+                        ) : (
+                          <div
+                            className={`w-9 h-9 rounded-full text-white flex items-center justify-center text-xs font-mono font-bold ${
+                              stance === "author" ? "bg-blue-700" : "bg-amber-700"
+                            }`}
+                          >
+                            {stance === "author" ? "AU" : "RV"}
+                          </div>
+                        )}
                       </DiscordAvatarFrame>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
@@ -1182,7 +1201,7 @@ export function CodeReviewDuelArena() {
                           )}
                         </div>
                         <div className="font-bold text-sm text-slate-900 dark:text-slate-100 truncate">
-                          {slot ? slot.displayName : "Waiting for challenger..."}
+                          {slot ? slot.displayName : "Đang chờ đối thủ vào phòng..."}
                         </div>
                       </div>
                     </div>
@@ -1198,7 +1217,7 @@ export function CodeReviewDuelArena() {
                     disabled={loadingAction === "fill_bot" || room.players.length >= 2}
                     className="liquid-glass-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-bold text-sm disabled:opacity-50 transition-colors"
                   >
-                    <Bot className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+                    <BotMascotAvatar size="xs" alt="AI Bot" />
                     <span>
                       {loadingAction === "fill_bot"
                         ? "Đang gọi AI Bot..."
@@ -1229,7 +1248,7 @@ export function CodeReviewDuelArena() {
                   </button>
                   {room.players.length < 2 && (
                     <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
-                      Share room code {room.roomCode} or click Đấu với AI Bot.
+                      Chia sẻ mã phòng {room.roomCode} cho bạn bè hoặc bấm &ldquo;Đấu với AI Bot&rdquo;.
                     </span>
                   )}
                 </div>
@@ -1401,9 +1420,13 @@ export function CodeReviewDuelArena() {
                       (isTtsPlaying && authorSlot?.isBot)
                     }
                   >
-                    <div className="w-9 h-9 rounded-full bg-blue-700 text-white flex items-center justify-center text-xs font-mono font-bold">
-                      AU
-                    </div>
+                    {authorSlot?.isBot ? (
+                      <BotMascotAvatar size="md" alt="AI Bot" className="w-9 h-9" />
+                    ) : (
+                      <div className="w-9 h-9 rounded-full bg-blue-700 text-white flex items-center justify-center text-xs font-mono font-bold">
+                        AU
+                      </div>
+                    )}
                   </DiscordAvatarFrame>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
@@ -1511,9 +1534,13 @@ export function CodeReviewDuelArena() {
                       (isTtsPlaying && reviewerSlot?.isBot)
                     }
                   >
-                    <div className="w-9 h-9 rounded-full bg-amber-700 text-white flex items-center justify-center text-xs font-mono font-bold">
-                      RV
-                    </div>
+                    {reviewerSlot?.isBot ? (
+                      <BotMascotAvatar size="md" alt="AI Bot" className="w-9 h-9" />
+                    ) : (
+                      <div className="w-9 h-9 rounded-full bg-amber-700 text-white flex items-center justify-center text-xs font-mono font-bold">
+                        RV
+                      </div>
+                    )}
                   </DiscordAvatarFrame>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">

@@ -6,7 +6,6 @@ import {
   AlertTriangle,
   ArrowDown,
   ArrowLeft,
-  Bot,
   Check,
   CheckCircle2,
   Clock,
@@ -27,6 +26,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { initOrHydrateGuestSession } from "@/app/actions/leaderboard";
+import { BotMascotAvatar } from "@/components/common/BotMascotAvatar";
 import { DiscordAvatarFrame } from "@/components/cosmetics/DiscordAvatarFrame";
 import { VictoryFinisherOverlay } from "@/components/cosmetics/VictoryFinisherOverlay";
 import { requestArenaLeave } from "@/lib/arena-leave-client";
@@ -63,19 +63,19 @@ const ROLES: Array<{ id: PlayerRole; label: string; badge: string; focus: string
     id: "frontend",
     label: "Frontend Engineer",
     badge: "FE",
-    focus: "Client bundles, retries, headers, and UI state",
+    focus: "Bundle phía client, retry, header và trạng thái UI",
   },
   {
     id: "backend",
     label: "Backend Engineer",
     badge: "BE",
-    focus: "Transactions, memory heap, API auth, and schemas",
+    focus: "Transaction, bộ nhớ heap, xác thực API và schema DB",
   },
   {
     id: "devops",
     label: "DevOps / SRE",
     badge: "SRE",
-    focus: "Connection pools, K8s pods, CDN keys, and rollouts",
+    focus: "Connection pool, pod Kubernetes, CDN key và triển khai",
   },
 ];
 
@@ -944,8 +944,8 @@ export function PartyWarRoom() {
       <VictoryFinisherOverlay
         finisherId={equippedCosmetics.victory_finisher}
         active={showFinisher}
-        title="INCIDENT RESOLVED!"
-        subtitle={`${activeScenario.title}, Team Score ${room?.teamScore ?? 0} pts`}
+        title="SỰ CỐ ĐÃ ĐƯỢC XỬ LÝ!"
+        subtitle={`${activeScenario.titleVi} • Điểm đội ${room?.teamScore ?? 0} pts`}
         onComplete={() => setShowFinisher(false)}
       />
 
@@ -954,15 +954,14 @@ export function PartyWarRoom() {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-800 dark:bg-red-950/40 dark:border-red-800 dark:text-red-300 text-xs font-mono font-bold">
               <Radio className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
-              <span>CO-OP WAR ROOM • 3AM OUTAGE</span>
+              <span>PHÒNG TÁC CHIẾN • SỰ CỐ 3H SÁNG</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
-              Outage At 3AM: Incident Command
+              Sự Cố Lúc 3 Giờ Sáng: Chỉ Huy War Room
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-300">
-              Coordinate across Frontend, Backend, and DevOps in English. Speaking
-              Vietnamese triggers a <strong className="text-red-600 dark:text-red-400">-15s</strong> clock
-              penalty!
+              Phối hợp cùng Frontend, Backend và DevOps bằng tiếng Anh. Nói tiếng Việt sẽ bị trừ{" "}
+              <strong className="text-red-600 dark:text-red-400">-15s</strong> thời gian!
             </p>
           </div>
 
@@ -979,7 +978,7 @@ export function PartyWarRoom() {
             </DiscordAvatarFrame>
             <div className="text-xs">
               <div className="font-bold text-slate-900 dark:text-slate-100">
-                {guestPlayer?.displayName ?? "Guest Engineer"}
+                {guestPlayer?.displayName ?? "Kỹ sư Khách"}
               </div>
               <div className="font-mono text-amber-700 dark:text-amber-400 flex items-center gap-1">
                 <Coins className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
@@ -999,9 +998,42 @@ export function PartyWarRoom() {
 
       {(!room || room.status === "lobby") && (
         <div className="space-y-6">
+          <section className="liquid-glass-card p-5 space-y-3 border-l-4 border-l-blue-600 dark:border-l-blue-500">
+            <div className="flex items-center gap-2 text-sm font-mono font-bold uppercase tracking-wider text-blue-800 dark:text-blue-300">
+              <ShieldAlert className="w-4 h-4 shrink-0" />
+              <span>Cách chơi Party War Room</span>
+            </div>
+            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm text-slate-700 dark:text-slate-300">
+              <li className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70">
+                <span className="font-mono font-bold text-xs text-blue-700 dark:text-blue-400 block mb-1">
+                  BƯỚC 1
+                </span>
+                Chọn vai trò kỹ sư của bạn (Frontend, Backend hoặc DevOps / SRE).
+              </li>
+              <li className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70">
+                <span className="font-mono font-bold text-xs text-blue-700 dark:text-blue-400 block mb-1">
+                  BƯỚC 2
+                </span>
+                Chọn một kịch bản sự cố rồi bấm <strong>Tạo phòng War Room</strong>, hoặc nhập mã mời 6 ký tự.
+              </li>
+              <li className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70">
+                <span className="font-mono font-bold text-xs text-blue-700 dark:text-blue-400 block mb-1">
+                  BƯỚC 3
+                </span>
+                Mời đủ 3 người hoặc bấm <strong>Thêm AI đồng đội</strong> để lấp đầy vị trí còn thiếu.
+              </li>
+              <li className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70">
+                <span className="font-mono font-bold text-xs text-blue-700 dark:text-blue-400 block mb-1">
+                  BƯỚC 4
+                </span>
+                Đọc manh mối riêng và nói/gõ báo cáo <strong>bằng tiếng Anh</strong> kèm từ khóa để đạt 100% trước khi hết giờ.
+              </li>
+            </ol>
+          </section>
+
           <section className="liquid-glass-card p-5 space-y-4">
             <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
-              1. Choose Your Engineering Role
+              1. CHỌN VAI TRÒ KỸ SƯ CỦA BẠN
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-b border-slate-200 dark:border-slate-800 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
               {ROLES.map((role) => {
@@ -1036,10 +1068,10 @@ export function PartyWarRoom() {
               <section className="lg:col-span-2 liquid-glass-card p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
-                    2. Create Room: Select Outage Scenario
+                    2. TẠO PHÒNG: CHỌN TÌNH HUỐNG SỰ CỐ
                   </h2>
                   <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
-                    {PARTY_SCENARIOS.length} scenarios
+                    {PARTY_SCENARIOS.length} kịch bản
                   </span>
                 </div>
 
@@ -1058,9 +1090,14 @@ export function PartyWarRoom() {
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-bold text-sm text-slate-900 dark:text-slate-100">
-                            {scenario.title}
-                          </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-bold text-sm text-slate-900 dark:text-slate-100">
+                              {scenario.titleVi}
+                            </span>
+                            <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono text-slate-600 dark:text-slate-400">
+                              {scenario.title}
+                            </span>
+                          </div>
                           <div className="flex items-center gap-2">
                             <span
                               className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold border ${
@@ -1072,11 +1109,11 @@ export function PartyWarRoom() {
                               {scenario.severity}
                             </span>
                             <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
-                              ~{scenario.estimatedMinutes}m
+                              ~{scenario.estimatedMinutes} phút
                             </span>
                           </div>
                         </div>
-                        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{scenario.summary}</p>
+                        <p className="mt-1.5 text-sm text-slate-700 dark:text-slate-200">{scenario.summaryVi}</p>
                       </button>
                     );
                   })}
@@ -1134,7 +1171,7 @@ export function PartyWarRoom() {
             <section className="liquid-glass-card p-5 sm:p-6 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
                 <div>
-                  <div className="text-xs font-mono text-slate-600 dark:text-slate-400">WAR ROOM CODE</div>
+                  <div className="text-xs font-mono text-slate-600 dark:text-slate-400">MÃ PHÒNG WAR ROOM</div>
                   <div className="flex items-center gap-3 mt-1">
                     <span className="text-2xl font-mono font-bold tracking-[0.2em] text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 px-3 py-1 rounded-lg border border-blue-200 dark:border-blue-800">
                       {room.roomCode}
@@ -1147,12 +1184,12 @@ export function PartyWarRoom() {
                       {copiedCode ? (
                         <>
                           <Check className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
-                          <span>Copied</span>
+                          <span>Đã chép</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-3.5 h-3.5" />
-                          <span>Copy</span>
+                          <span>Sao chép</span>
                         </>
                       )}
                     </button>
@@ -1164,6 +1201,9 @@ export function PartyWarRoom() {
                     {activeScenario.severity}
                   </span>
                   <div className="mt-1 font-bold text-base text-slate-900 dark:text-slate-100">
+                    {activeScenario.titleVi}
+                  </div>
+                  <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
                     {activeScenario.title}
                   </div>
                 </div>
@@ -1172,6 +1212,7 @@ export function PartyWarRoom() {
               <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-b border-slate-200 dark:border-slate-800 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
                 {ROLES.map((role) => {
                   const slot = room.players.find((p) => p.role === role.id);
+                  const isAiSlot = Boolean(slot?.id.startsWith("ai-"));
                   return (
                     <div
                       key={role.id}
@@ -1186,16 +1227,20 @@ export function PartyWarRoom() {
                           }
                           size="sm"
                         >
-                          <div className="w-9 h-9 rounded-full bg-red-600 text-white flex items-center justify-center text-xs font-mono font-bold">
-                            {role.badge}
-                          </div>
+                          {isAiSlot ? (
+                            <BotMascotAvatar size="sm" alt={slot?.displayName ?? "AI Đồng đội"} />
+                          ) : (
+                            <div className="w-9 h-9 rounded-full bg-red-600 text-white flex items-center justify-center text-xs font-mono font-bold">
+                              {role.badge}
+                            </div>
+                          )}
                         </DiscordAvatarFrame>
                         <div className="min-w-0">
                           <div className="text-xs font-mono text-slate-600 dark:text-slate-400">
                             {role.label}
                           </div>
                           <div className="font-bold text-sm text-slate-900 dark:text-slate-100 truncate">
-                            {slot ? slot.displayName : "Waiting for engineer..."}
+                            {slot ? slot.displayName : "Đang chờ kỹ sư..."}
                           </div>
                         </div>
                       </div>
@@ -1214,7 +1259,7 @@ export function PartyWarRoom() {
                     }
                     className="liquid-glass-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-bold text-sm disabled:opacity-50 transition-colors"
                   >
-                    <Bot className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+                    <BotMascotAvatar size="xs" alt="AI Đồng đội" />
                     <span>
                       {loadingAction === "fill_ai"
                         ? "Đang gọi AI đồng đội..."
@@ -1249,9 +1294,7 @@ export function PartyWarRoom() {
                   </button>
                   {room.players.length < 3 && (
                     <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
-                      Need {3 - room.players.length} more teammate
-                      {3 - room.players.length > 1 ? "s" : ""} (invite or click
-                      Fill with AI Teammates).
+                      Cần thêm {3 - room.players.length} đồng đội nữa (mời bạn hoặc bấm &ldquo;Thêm AI đồng đội&rdquo;).
                     </span>
                   )}
                 </div>
@@ -1271,21 +1314,26 @@ export function PartyWarRoom() {
                       {activeScenario.severity}
                     </span>
                     <span className="px-3 py-0.5 rounded-full bg-slate-100 border border-slate-200 dark:bg-slate-800 dark:border-slate-700 text-xs font-mono text-slate-700 dark:text-slate-300">
-                      ROOM {room.roomCode}
+                      PHÒNG {room.roomCode}
                     </span>
                     <span className="px-3 py-0.5 rounded-full bg-blue-50 border border-blue-200 dark:bg-blue-950/40 dark:border-blue-800 text-xs font-mono font-bold text-blue-700 dark:text-blue-300">
                       Lượt {nextTurnNumber} • Tiến độ {resolutionProgress}%/100%
                     </span>
                   </div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-                    {activeScenario.title}
-                  </h2>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
+                      {activeScenario.titleVi}
+                    </h2>
+                    <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-400">
+                      {activeScenario.title}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
                   {penaltyFlash && (
                     <span className="px-3 py-1 rounded-full bg-red-50 text-red-800 text-xs font-mono font-bold border border-red-300 dark:bg-red-950/40 dark:text-red-200 dark:border-red-800">
-                      -15s Vietnamese Penalty!
+                      -15s Phạt nói tiếng Việt!
                     </span>
                   )}
 
@@ -1315,12 +1363,12 @@ export function PartyWarRoom() {
                     {isTtsPlaying ? (
                       <>
                         <VolumeX className="w-4 h-4 text-red-600 dark:text-red-400" />
-                        <span>Mute CTO</span>
+                        <span>Tắt tiếng CTO</span>
                       </>
                     ) : (
                       <>
                         <Volume2 className="w-4 h-4 text-blue-700 dark:text-blue-400" />
-                        <span>CTO Briefing</span>
+                        <span>Nghe CTO tóm tắt</span>
                       </>
                     )}
                   </button>
@@ -1329,7 +1377,7 @@ export function PartyWarRoom() {
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-mono font-bold text-slate-700 dark:text-slate-300">
-                  <span>INCIDENT RESOLUTION PROGRESS</span>
+                  <span>TIẾN ĐỘ KHẮC PHỤC SỰ CỐ</span>
                   <span className="text-green-700 dark:text-green-400">
                     {resolutionProgress}% / 100% (Còn {remainingProgress}%)
                   </span>
@@ -1395,7 +1443,7 @@ export function PartyWarRoom() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-b border-slate-200 dark:border-slate-800 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
                   <div className="py-3.5 sm:pr-4 space-y-2">
                     <div className="text-xs font-mono font-bold uppercase text-slate-600 dark:text-slate-400">
-                      Live Telemetry Metrics
+                      Chỉ số hệ thống trực tiếp
                     </div>
                     <ul className="space-y-1.5 text-sm font-mono text-slate-700 dark:text-slate-300">
                       {myClue.metrics.map((metric) => (
@@ -1452,13 +1500,14 @@ export function PartyWarRoom() {
 
               <section className="liquid-glass-card p-5 space-y-4">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
-                  Teammates&apos; Intel (Role Summary)
+                  Thông tin từ đồng đội (Theo vai trò)
                 </h3>
                 <div className="divide-y divide-slate-200 dark:divide-slate-800 border-t border-b border-slate-200 dark:border-slate-800">
                   {teammateRoles.map((role) => {
                     const clue = activeScenario.clues[role.id];
                     const slot = room.players.find((p) => p.role === role.id);
                     const isTurn = room.currentTurnRole === role.id;
+                    const isAiTeammate = !slot || slot.id.startsWith("ai-");
                     return (
                       <div
                         key={role.id}
@@ -1469,16 +1518,20 @@ export function PartyWarRoom() {
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2 min-w-0">
                             <DiscordAvatarFrame size="sm" micActive={isTurn}>
-                              <div className="w-7 h-7 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs font-mono font-bold">
-                                {role.badge}
-                              </div>
+                              {isAiTeammate ? (
+                                <BotMascotAvatar size="xs" alt={slot?.displayName ?? "AI Engineer"} />
+                              ) : (
+                                <div className="w-7 h-7 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs font-mono font-bold">
+                                  {role.badge}
+                                </div>
+                              )}
                             </DiscordAvatarFrame>
                             <div className="min-w-0">
                               <div className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">
-                                {slot?.displayName ?? "AI Engineer"}
+                                {slot?.displayName ?? "Kỹ sư AI"}
                               </div>
                               <div className="text-xs font-mono text-slate-600 dark:text-slate-400">
-                                {clue.roleLabel}
+                                {clue.roleLabelVi}
                               </div>
                             </div>
                           </div>
@@ -1488,7 +1541,7 @@ export function PartyWarRoom() {
                             </span>
                           )}
                         </div>
-                        <p className="text-sm text-slate-600 dark:text-slate-300">{clue.summary}</p>
+                        <p className="text-sm text-slate-600 dark:text-slate-300">{clue.summaryVi}</p>
                       </div>
                     );
                   })}
@@ -1630,7 +1683,7 @@ export function PartyWarRoom() {
               ).length > 0 && (
                 <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
                   <div className="text-xs font-mono font-bold uppercase text-slate-600 dark:text-slate-400">
-                    War-Room Live Transcript
+                    Nhật ký giao tiếp War-Room
                   </div>
                   <div className="divide-y divide-slate-200 dark:divide-slate-800 border-t border-b border-slate-200 dark:border-slate-800 max-h-72 overflow-y-auto">
                     {(room.transcript && room.transcript.length > 0
@@ -1692,14 +1745,14 @@ export function PartyWarRoom() {
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-800 dark:bg-red-950/40 dark:border-red-800 dark:text-red-300 text-xs font-mono font-bold">
                 <Clock className="w-4 h-4" />
-                <span>TIME&apos;S UP • 00:00</span>
+                <span>HẾT GIỜ • 00:00</span>
               </div>
               <h2 className="inline-flex items-center gap-2 text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
                 <Clock className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0" aria-hidden="true" />
-                <span>HẾT GIỜ! SỰ CỐ CHƯA KHẮC PHỤC KỊP (OUTAGE ESCALATED)</span>
+                <span>HẾT GIỜ! SỰ CỐ CHƯA KHẮC PHỤC KỊP</span>
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300">
-                {activeScenario.title}: Hết thời gian xử lý ({formatClock(0)}).
+                {activeScenario.titleVi}: Hết thời gian xử lý ({formatClock(0)}).
                 {humanTurnsCount > 0
                   ? " Điểm các lượt bạn đã nộp vẫn được bảo lưu."
                   : " Chưa có báo cáo nào được hoàn tất trước khi hết giờ."}
@@ -1728,7 +1781,7 @@ export function PartyWarRoom() {
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs font-mono font-bold text-slate-700 dark:text-slate-300">
-              <span>FINAL INCIDENT PROGRESS</span>
+              <span>TIẾN ĐỘ SỰ CỐ CUỐI CÙNG</span>
               <span>{resolutionProgress}% / 100%</span>
             </div>
             <div className="w-full h-4 rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden">
@@ -1743,22 +1796,22 @@ export function PartyWarRoom() {
             <div className="py-4 md:pr-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-xs font-mono font-bold uppercase text-slate-900 dark:text-slate-100">
-                  Accumulated Turn Points
+                  Điểm tích lũy các lượt
                 </div>
                 <span className="text-xs font-mono font-bold text-green-700 dark:text-green-400">
-                  Team Avg: {room.teamScore} pts • Best Role: {myBestTurnScore} pts
+                  TB Đội: {room.teamScore} pts • Vai trò cao nhất: {myBestTurnScore} pts
                 </span>
               </div>
 
               <div className="grid grid-cols-2 border-t border-b border-slate-200 dark:border-slate-800 divide-x divide-slate-200 dark:divide-slate-800 text-xs font-mono">
                 <div className="py-2.5 pr-3">
-                  <div className="text-xs text-slate-600 dark:text-slate-400">YOUR TURNS</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-400">LƯỢT CỦA BẠN</div>
                   <div className="font-bold text-slate-900 dark:text-slate-100">
                     {humanTurnsCount} lượt ({humanTurnPointsTotal} pts)
                   </div>
                 </div>
                 <div className="py-2.5 pl-3">
-                  <div className="text-xs text-slate-600 dark:text-slate-400">TEAM SCORE</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-400">ĐIỂM ĐỘI</div>
                   <div className="font-bold text-slate-900 dark:text-slate-100">{room.teamScore} pts</div>
                 </div>
               </div>
@@ -1781,17 +1834,17 @@ export function PartyWarRoom() {
             <div className="py-4 md:pl-5 space-y-3">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-slate-900 dark:text-slate-100">
                 <Terminal className="w-4 h-4 text-red-600 dark:text-red-400" />
-                <span>CTO Post-Incident Debrief</span>
+                <span>Đánh giá sau sự cố từ CTO</span>
               </div>
               <p className="text-sm text-slate-700 dark:text-slate-300 border-l-2 border-red-600 dark:border-red-500 pl-3 py-1">
                 {ctoAlertText ??
                   (humanTurnsCount === 0
-                    ? "CTO Debrief: Chưa ghi nhận báo cáo trạng thái bằng tiếng Anh trước khi hết giờ. Lần sau hãy đọc nhanh Exclusive Clue và gửi lượt 1 sớm hơn."
+                    ? "CTO Debrief: Chưa ghi nhận báo cáo trạng thái bằng tiếng Anh trước khi hết giờ. Lần sau hãy đọc nhanh Manh mối riêng và gửi lượt 1 sớm hơn."
                     : "CTO Debrief: Đội đã phối hợp được một phần nhưng chưa đạt mốc 100% trước khi hết thời gian SLA.")}
               </p>
               {missingRoleKeywords.length > 0 && (
                 <div className="text-xs font-mono text-amber-700 dark:text-amber-400 font-semibold">
-                  Từ khóa vai trò {myClue.roleLabel} chưa nhắc tới:{" "}
+                  Từ khóa vai trò {myClue.roleLabelVi} chưa nhắc tới:{" "}
                   {missingRoleKeywords.join(", ")}
                 </div>
               )}
@@ -1800,7 +1853,7 @@ export function PartyWarRoom() {
                   Checklist khắc phục mục tiêu
                 </div>
                 <ul className="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
-                  {activeScenario.resolutionChecklist.map((item) => (
+                  {activeScenario.resolutionChecklistVi.map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <AlertTriangle className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
                       <span>{item}</span>
@@ -1841,16 +1894,16 @@ export function PartyWarRoom() {
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 border border-green-200 text-green-800 dark:bg-green-950/40 dark:border-green-800 dark:text-green-300 text-xs font-mono font-bold">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>SEV RESOLVED • 100% RESTORED</span>
+                <span>ĐÃ KHẮC PHỤC SỰ CỐ • HỒI PHỤC 100%</span>
               </div>
               <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
-                {activeScenario.title}: Post-Mortem Victory
+                {activeScenario.titleVi}: Thắng lợi sau sự cố
               </h2>
             </div>
 
             <div className="border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-center">
               <div className="text-xs font-mono font-bold text-slate-600 dark:text-slate-400">
-                TEAM SCORE
+                ĐIỂM ĐỘI
               </div>
               <div className="text-2xl font-mono font-bold text-green-700 dark:text-green-400">
                 {room.teamScore} pts
@@ -1862,7 +1915,7 @@ export function PartyWarRoom() {
             <div className="py-4 md:pr-5 space-y-3">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-slate-900 dark:text-slate-100">
                 <Crown className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                <span>MVP & IT-Coin Rewards</span>
+                <span>MVP &amp; Phần thưởng IT-Coin</span>
               </div>
               {computedMvpPlayer && (
                 <div className="flex items-center gap-3 py-3 border-b border-slate-200 dark:border-slate-800">
@@ -1883,7 +1936,7 @@ export function PartyWarRoom() {
                       {computedMvpPlayer.displayName} (MVP)
                     </div>
                     <div className="text-xs font-mono text-green-700 dark:text-green-400 font-bold">
-                      +15 IT-Coins Win • +10 IT-Coins MVP Bonus
+                      +15 IT-Coins Thắng • +10 IT-Coins Thưởng MVP
                     </div>
                   </div>
                 </div>
@@ -1906,10 +1959,10 @@ export function PartyWarRoom() {
 
             <div className="py-4 md:pl-5 space-y-3">
               <div className="text-xs font-mono font-bold uppercase text-slate-900 dark:text-slate-100">
-                Incident Resolution Checklist
+                Danh sách kiểm tra khắc phục
               </div>
               <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
-                {activeScenario.resolutionChecklist.map((item) => (
+                {activeScenario.resolutionChecklistVi.map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-green-700 dark:text-green-400 shrink-0 mt-0.5" />
                     <span>{item}</span>
@@ -1926,7 +1979,7 @@ export function PartyWarRoom() {
               className="liquid-btn-danger inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-bold text-sm transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
-              <span>Play Another Outage</span>
+              <span>Chơi sự cố khác</span>
             </button>
 
             <Link
@@ -1934,7 +1987,7 @@ export function PartyWarRoom() {
               className="liquid-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-bold text-sm transition-colors"
             >
               <ShoppingBag className="w-4 h-4" />
-              <span>Spend IT-Coins in Shop</span>
+              <span>Đổi thưởng IT-Coins tại Cửa hàng</span>
             </Link>
           </div>
         </section>

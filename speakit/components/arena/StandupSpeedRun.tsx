@@ -38,6 +38,7 @@ import {
 } from "../../lib/speech";
 import { storageAdapter } from "../../lib/storage";
 import { ITRole, ScoreResponse } from "../../lib/types";
+import { BotMascotAvatar } from "../common/BotMascotAvatar";
 import { FeedbackPromptModal } from "../feedback/FeedbackPromptModal";
 
 interface StandupSpeedRunProps {
@@ -414,9 +415,24 @@ export function StandupSpeedRun({ role }: StandupSpeedRunProps) {
               .
             </p>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 dark:bg-blue-950/40 dark:border-blue-800 flex items-center justify-center shrink-0">
-            <Timer className="w-6 h-6 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 shrink-0">
+            <BotMascotAvatar size="lg" shape="rounded" alt="Standup AI Coach" />
+            <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 dark:bg-blue-950/40 dark:border-blue-800 flex items-center justify-center">
+              <Timer className="w-5 h-5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+            </div>
           </div>
+        </div>
+
+        <div className="rounded-xl bg-blue-50/70 dark:bg-blue-950/25 border border-blue-200 dark:border-blue-800/70 px-4 py-3 text-sm text-slate-700 dark:text-slate-200 space-y-1">
+          <div className="font-bold text-blue-800 dark:text-blue-300">
+            Cách chơi nhanh
+          </div>
+          <p className="leading-relaxed">
+            1. Đọc hoặc bấm <strong>Nghe câu hỏi</strong> Standup (25 giây/câu).{" "}
+            2. Bật <strong>Micro</strong> nói hoặc gõ câu trả lời tiếng Anh ngắn gọn, cố gắng dùng các{" "}
+            <strong>từ khóa gợi ý</strong>.{" "}
+            3. Bấm <strong>Nộp câu trả lời</strong> để AI Coach chấm điểm và gợi ý câu mượt hơn.
+          </p>
         </div>
 
         <div className="grid sm:grid-cols-3 border-t border-b border-slate-200 dark:border-slate-800 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
@@ -634,6 +650,14 @@ export function StandupSpeedRun({ role }: StandupSpeedRunProps) {
         >
           <Clock className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{timeLeft}s</span>
+        </span>
+      </div>
+
+      <div className="flex items-center gap-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs text-slate-600 dark:text-slate-300">
+        <BotMascotAvatar size="sm" alt="Standup AI Coach" />
+        <span>
+          <strong className="text-slate-900 dark:text-slate-100">AI Coach:</strong>{" "}
+          Trả lời ngắn gọn 1–2 câu tiếng Anh, lồng ghép các từ khóa gợi ý rồi bấm <strong>Nộp câu trả lời</strong>.
         </span>
       </div>
 

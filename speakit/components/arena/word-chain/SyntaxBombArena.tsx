@@ -6,7 +6,6 @@ import {
   AlertTriangle,
   ArrowRight,
   Bomb,
-  Bot,
   Check,
   CheckCircle2,
   Coins,
@@ -27,6 +26,7 @@ import {
   VolumeX,
   Zap,
 } from "lucide-react";
+import { BotMascotAvatar } from "@/components/common/BotMascotAvatar";
 import { initOrHydrateGuestSession } from "@/app/actions/leaderboard";
 import { DiscordAvatarFrame } from "@/components/cosmetics/DiscordAvatarFrame";
 import { VictoryFinisherOverlay } from "@/components/cosmetics/VictoryFinisherOverlay";
@@ -810,13 +810,10 @@ export function SyntaxBombArena() {
               Syntax Bomb: Tech Word Chain
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-300">
-              Chain English words starting with the previous word&apos;s final
-              letter before the fuse hits{" "}
-              <strong className="text-red-600 dark:text-red-400">0.0s SEGFAULT!</strong> Chain 2
-              IT terms for an{" "}
-              <strong className="text-amber-700 dark:text-amber-400">x2 Combo</strong> that cuts
-              the opponent&apos;s fuse to{" "}
-              <strong className="text-blue-700 dark:text-blue-400">5s</strong>!
+              Nối từ tiếng Anh bắt đầu bằng chữ cái cuối của từ trước khi ngòi nổ chạm{" "}
+              <strong className="text-red-600 dark:text-red-400">0.0s SEGFAULT!</strong> Nối 2 thuật ngữ CNTT liên tiếp để kích hoạt{" "}
+              <strong className="text-amber-700 dark:text-amber-400">Combo x2</strong> và ép ngòi nổ đối thủ xuống còn{" "}
+              <strong className="text-blue-700 dark:text-blue-400">5 giây</strong>!
             </p>
           </div>
 
@@ -879,16 +876,16 @@ export function SyntaxBombArena() {
           <section className="lg:col-span-2 liquid-glass-card p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
-                1. Battle Syntax Bot or Host a Bomb Room
+                1. Đấu với Syntax Bot hoặc tạo phòng
               </h2>
               <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
-                960+ A-Z IT Terms
+                960+ thuật ngữ CNTT A-Z
               </span>
             </div>
 
             <div className="space-y-2">
               <div className="text-xs font-mono font-bold uppercase text-slate-700 dark:text-slate-300">
-                Bot Overload Threshold (Turns)
+                Số lượt mục tiêu (Độ dài trận)
               </div>
               <div className="flex flex-wrap gap-2.5">
                 {[8, 12, 16, 20].map((turns) => {
@@ -904,7 +901,7 @@ export function SyntaxBombArena() {
                           : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-500"
                       }`}
                     >
-                      {turns} Turns
+                      {turns} lượt
                     </button>
                   );
                 })}
@@ -913,25 +910,24 @@ export function SyntaxBombArena() {
 
             <div className="border-t border-b border-slate-200 dark:border-slate-800 py-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
               <div className="font-mono text-xs font-bold uppercase text-slate-900 dark:text-slate-100">
-                Fuse &amp; Combo Mechanics
+                Cách chơi &amp; Cơ chế ngòi nổ
               </div>
               <ul className="space-y-1">
                 <li>
-                  • Base fuse starts at{" "}
-                  <strong className="text-blue-700 dark:text-blue-400">12.0s</strong> and accelerates
-                  with urgent ticking from Cobalt -&gt; Amber -&gt; Signal Red.
+                  • Ngòi nổ mặc định bắt đầu ở{" "}
+                  <strong className="text-blue-700 dark:text-blue-400">12.0 giây</strong> và đếm ngược nhanh dần theo màu Xanh -&gt; Vàng -&gt; Đỏ.
                 </li>
                 <li>
-                  • Play any IT term (e.g. <code className="text-blue-700 dark:text-blue-400">docker</code>,{" "}
-                  <code className="text-blue-700 dark:text-blue-400">redis</code>, <code className="text-blue-700 dark:text-blue-400">kernel</code>) for{" "}
-                  <strong className="text-amber-700 dark:text-amber-400">x2 Points</strong>. Chain{" "}
-                  <strong className="text-slate-900 dark:text-slate-100">2 IT terms in a row</strong> to trigger the{" "}
-                  <strong className="text-blue-700 dark:text-blue-400">5s Fuse Attack</strong>!
+                  • Nối bất kỳ thuật ngữ CNTT nào (vd: <code className="text-blue-700 dark:text-blue-400">docker</code>,{" "}
+                  <code className="text-blue-700 dark:text-blue-400">redis</code>, <code className="text-blue-700 dark:text-blue-400">kernel</code>) để nhận{" "}
+                  <strong className="text-amber-700 dark:text-amber-400">x2 điểm</strong>. Nối{" "}
+                  <strong className="text-slate-900 dark:text-slate-100">2 từ CNTT liên tiếp</strong> để tung đòn{" "}
+                  <strong className="text-blue-700 dark:text-blue-400">Ép ngòi nổ 5 giây</strong> lên đối thủ!
                 </li>
                 <li>
-                  • Repeating words, non-English words, or running down to{" "}
-                  <code className="text-red-700 dark:text-red-400">0.0s</code> triggers a{" "}
-                  <strong className="text-red-600 dark:text-red-400">SEGFAULT!</strong> explosion.
+                  • Lặp lại từ đã dùng, dùng từ không phải tiếng Anh hoặc để đồng hồ về{" "}
+                  <code className="text-red-700 dark:text-red-400">0.0s</code> sẽ nổ bom{" "}
+                  <strong className="text-red-600 dark:text-red-400">SEGFAULT!</strong>
                 </li>
               </ul>
             </div>
@@ -943,7 +939,7 @@ export function SyntaxBombArena() {
                 disabled={loadingAction !== null}
                 className="liquid-btn-primary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-bold text-sm transition-colors disabled:opacity-50"
               >
-                <Bot className="w-4 h-4" aria-hidden="true" />
+                <BotMascotAvatar size="xs" alt="Syntax Bot" />
                 <span>
                   {loadingAction === "quick_bot"
                     ? "Đang kích hoạt Syntax Bomb…"
@@ -1006,7 +1002,7 @@ export function SyntaxBombArena() {
         <section className="liquid-glass-card p-5 sm:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
             <div>
-              <div className="text-xs font-mono text-slate-600 dark:text-slate-400">BOMB ROOM CODE</div>
+              <div className="text-xs font-mono text-slate-600 dark:text-slate-400">MÃ PHÒNG BOMB</div>
               <div className="flex items-center gap-3 mt-1">
                 <span className="text-2xl font-mono font-bold tracking-[0.2em] text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 px-3 py-1 rounded-lg border border-blue-200 dark:border-blue-800">
                   {room.roomCode}
@@ -1019,12 +1015,12 @@ export function SyntaxBombArena() {
                   {copiedCode ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
-                      <span>Copied</span>
+                      <span>Đã chép</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" />
-                      <span>Copy</span>
+                      <span>Sao chép</span>
                     </>
                   )}
                 </button>
@@ -1033,10 +1029,10 @@ export function SyntaxBombArena() {
 
             <div className="text-left sm:text-right">
               <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-50 border border-blue-200 text-blue-800 dark:bg-blue-950/40 dark:border-blue-800 dark:text-blue-300">
-                {DYNAMIC_FUSE_RULES.baseFuseSeconds}s BASE FUSE • {DYNAMIC_FUSE_RULES.comboFuseSeconds}s COMBO
+                NGÒI NỔ {DYNAMIC_FUSE_RULES.baseFuseSeconds}s • COMBO {DYNAMIC_FUSE_RULES.comboFuseSeconds}s
               </span>
               <div className="mt-1 font-bold text-sm text-slate-900 dark:text-slate-100">
-                Seed Word: {room.currentWord.toUpperCase()}
+                Từ mở màn: {room.currentWord.toUpperCase()}
               </div>
             </div>
           </div>
@@ -1056,13 +1052,17 @@ export function SyntaxBombArena() {
                   fallbackRing={p.equippedRing}
                   size="sm"
                 >
-                  <div className="w-9 h-9 rounded-full bg-blue-700 text-white flex items-center justify-center text-xs font-mono font-bold">
-                    {p.isBot ? "AI" : p.displayName.slice(0, 2).toUpperCase()}
-                  </div>
+                  {p.isBot ? (
+                    <BotMascotAvatar size="md" alt="Syntax Bot" className="w-9 h-9" />
+                  ) : (
+                    <div className="w-9 h-9 rounded-full bg-blue-700 text-white flex items-center justify-center text-xs font-mono font-bold">
+                      {p.displayName.slice(0, 2).toUpperCase()}
+                    </div>
+                  )}
                 </DiscordAvatarFrame>
                 <div className="min-w-0">
                   <div className="text-xs font-mono text-slate-600 dark:text-slate-400">
-                    {p.isBot ? "AI OPPONENT" : p.isHost ? "HOST" : "CHALLENGER"}
+                    {p.isBot ? "AI ĐỐI THỦ" : p.isHost ? "CHỦ PHÒNG" : "NGƯỜI THÁCH ĐẤU"}
                   </div>
                   <div className="font-bold text-sm text-slate-900 dark:text-slate-100 truncate">
                     {p.displayName}
@@ -1074,7 +1074,7 @@ export function SyntaxBombArena() {
             {room.players.length < 2 && (
               <div className="p-4 flex items-center">
                 <div className="text-sm font-mono text-slate-600 dark:text-slate-400">
-                  Waiting for challenger or Syntax Bot...
+                  Đang chờ đối thủ hoặc bấm &ldquo;Đấu với Syntax Bot&rdquo;...
                 </div>
               </div>
             )}
@@ -1090,10 +1090,10 @@ export function SyntaxBombArena() {
                 }
                 className="liquid-glass-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-bold text-sm disabled:opacity-50 transition-colors"
               >
-                <Bot className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+                <BotMascotAvatar size="xs" alt="Syntax Bot" />
                 <span>
                   {loadingAction === "fill_bot"
-                    ? "Adding Syntax Bot..."
+                    ? "Đang gọi Syntax Bot..."
                     : "Đấu với Syntax Bot"}
                 </span>
               </button>
