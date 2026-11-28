@@ -212,7 +212,7 @@ export function HomeOnboardingClient() {
       <Link
         key={scenario.id}
         href={`/practice/${scenario.id}`}
-        className={`group bg-white dark:bg-[#1E293B] border rounded-xl p-5 hover:border-blue-700 dark:hover:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors flex flex-col justify-between gap-4 ${
+        className={`group warm-card-scenario border rounded-xl p-5 hover:border-[#E5484D]/60 dark:hover:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors flex flex-col justify-between gap-4 ${
           isPlacementMatch
             ? "border-blue-700 dark:border-blue-500 ring-1 ring-blue-700/20 dark:ring-blue-500/25"
             : isRecommended

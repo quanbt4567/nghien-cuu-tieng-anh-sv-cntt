@@ -196,7 +196,7 @@ export function VocabCard({
 
   return (
     <div
-      className={`liquid-glass-card p-5 sm:p-6 space-y-4 transition-colors ${
+      className={`liquid-glass-card warm-card-vocab p-5 sm:p-6 space-y-4 transition-colors ${
         isMastered
           ? "!border-green-400/80 dark:!border-green-500/50"
           : isMarkedForReview
