@@ -5,6 +5,12 @@ import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
 import { WelcomeNameModal } from "../components/layout/WelcomeNameModal";
 import { FeatureGuideDock } from "../components/common/FeatureGuideDock";
+import dynamic from "next/dynamic";
+
+const FloatingBeeMascot = dynamic(
+  () => import("../components/mascot/FloatingBeeMascot").then((m) => m.FloatingBeeMascot),
+  { ssr: false }
+);
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   weight: ["500", "600", "700", "800"],
@@ -78,6 +84,7 @@ export default function RootLayout({
         <main className="relative flex-1 pb-20 md:pb-0">{children}</main>
         <Footer />
         <FeatureGuideDock />
+        <FloatingBeeMascot />
       </body>
     </html>
   );
