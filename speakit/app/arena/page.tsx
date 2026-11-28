@@ -477,7 +477,7 @@ export default function ArenaPage() {
             const isInlineActive = Boolean(mode.tab && activeTab === mode.tab);
             const isRoom = Boolean(mode.href);
             const cardClass = `group text-left p-4 sm:p-5 hover:-translate-y-0.5 transition-transform motion-reduce:transition-none motion-reduce:transform-none flex flex-col justify-between gap-4 focus-visible:ring-2 focus-visible:ring-blue-600/50 ${
-              isRoom ? "liquid-glass-card" : "liquid-glass-card-lite border-dashed"
+              isRoom ? "liquid-glass-card warm-card-arena" : "liquid-glass-card-lite warm-card-arena border-dashed"
             } ${mode.cardAccent} ${
               isInlineActive ? "ring-2 ring-blue-600/60 border-blue-600" : ""
             }`;

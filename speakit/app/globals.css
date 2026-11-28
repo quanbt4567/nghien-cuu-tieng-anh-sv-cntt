@@ -3,21 +3,27 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #f4f8fc;
-  --bg-paper: #f4f8fc;
-  --surface-glass: rgba(255, 255, 255, 0.72);
-  --surface-glass-lite: rgba(255, 255, 255, 0.64);
-  --surface-dock: rgba(255, 255, 255, 0.74);
-  --surface-input: #eef3f9;
-  --border-glass: rgba(148, 163, 184, 0.34);
-  --border-input: #cbd5e1;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #526075;
-  --text-ink: #0f172a;
-  --color-ink-black: #0f172a;
-  --color-bone: #f4f8fc;
-  --color-smoke: #475569;
+  --bg-canvas: #faf6ef;
+  --bg-paper: #faf6ef;
+  --surface-glass:
+    radial-gradient(72% 62% at 100% 0%, rgba(252, 226, 215, 0.56) 0%, transparent 66%),
+    radial-gradient(56% 48% at 0% 100%, rgba(229, 72, 77, 0.055) 0%, transparent 64%),
+    linear-gradient(145deg, rgba(255, 253, 249, 0.96) 0%, rgba(250, 246, 239, 0.94) 62%, rgba(252, 226, 215, 0.45) 100%);
+  --surface-glass-lite:
+    radial-gradient(68% 58% at 100% 0%, rgba(252, 226, 215, 0.46) 0%, transparent 65%),
+    radial-gradient(52% 44% at 0% 100%, rgba(229, 72, 77, 0.045) 0%, transparent 62%),
+    linear-gradient(150deg, rgba(255, 253, 250, 0.94) 0%, rgba(250, 246, 239, 0.92) 100%);
+  --surface-dock: rgba(255, 251, 246, 0.80);
+  --surface-input: #f5efe6;
+  --border-glass: rgba(214, 188, 174, 0.48);
+  --border-input: #d8c8bc;
+  --text-primary: #1a1714;
+  --text-secondary: #4a423b;
+  --text-muted: #5c5249;
+  --text-ink: #1a1714;
+  --color-ink-black: #1a1714;
+  --color-bone: #faf6ef;
+  --color-smoke: #4a423b;
   --accent-primary: #1d4ed8;
   --accent-hover: #1e40af;
   --accent-ocean: #0f766e;
@@ -89,11 +95,59 @@ select option {
 
 .liquid-glass-card-lite {
   background: var(--surface-glass-lite);
-  border: 1px solid rgba(148, 163, 184, 0.30);
+  border: 1px solid rgba(214, 188, 174, 0.42);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.90),
-    0 8px 22px -12px rgba(15, 23, 42, 0.10);
+    0 8px 22px -12px rgba(26, 23, 20, 0.08);
   border-radius: 0.75rem;
+  color: var(--text-primary);
+}
+
+.warm-card-research {
+  background:
+    radial-gradient(66% 56% at 0% 0%, rgba(252, 226, 215, 0.50) 0%, transparent 65%),
+    radial-gradient(48% 42% at 100% 100%, rgba(229, 72, 77, 0.045) 0%, transparent 60%),
+    linear-gradient(155deg, #fffdf9 0%, #faf6ef 100%);
+  color: #1a1714;
+}
+
+.warm-card-scenario {
+  background:
+    radial-gradient(64% 54% at 100% 0%, rgba(252, 226, 215, 0.56) 0%, transparent 64%),
+    radial-gradient(46% 40% at 0% 100%, rgba(229, 72, 77, 0.05) 0%, transparent 60%),
+    linear-gradient(145deg, #fffdf9 0%, #faf6ef 100%);
+  color: #1a1714;
+}
+
+.warm-card-vocab {
+  background:
+    radial-gradient(62% 52% at 100% 100%, rgba(252, 226, 215, 0.52) 0%, transparent 64%),
+    radial-gradient(44% 38% at 0% 0%, rgba(229, 72, 77, 0.04) 0%, transparent 58%),
+    linear-gradient(160deg, #fffdf9 0%, #faf6ef 100%);
+  color: #1a1714;
+}
+
+.warm-card-arena {
+  background:
+    radial-gradient(66% 56% at 100% 0%, rgba(252, 226, 215, 0.55) 0%, transparent 64%),
+    radial-gradient(50% 44% at 0% 100%, rgba(229, 72, 77, 0.065) 0%, transparent 62%),
+    linear-gradient(145deg, #fffdf9 0%, #faf6ef 100%);
+  color: #1a1714;
+}
+
+html.dark .warm-card-research {
+  background: #131f35;
+  color: var(--text-primary);
+}
+
+html.dark .warm-card-scenario {
+  background: #1e293b;
+  color: var(--text-primary);
+}
+
+html.dark .warm-card-vocab,
+html.dark .warm-card-arena {
+  background: var(--surface-glass);
   color: var(--text-primary);
 }
 

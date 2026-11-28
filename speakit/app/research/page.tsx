@@ -185,7 +185,7 @@ export default async function ResearchPortalPage({
             return (
               <article
                 key={article.id}
-                className="bg-white dark:bg-[#131F35] border border-slate-200 dark:border-white/15 rounded-xl shadow-sm p-5 sm:p-6 hover:border-blue-400 dark:hover:border-blue-500/60 transition-colors flex flex-col justify-between gap-4"
+                className="warm-card-research border border-[#E7D8CD] dark:border-white/15 rounded-xl shadow-sm p-5 sm:p-6 hover:border-[#E5484D]/50 dark:hover:border-blue-500/60 transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <Link
